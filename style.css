@@ -83,6 +83,25 @@ main:focus { outline: none; }
   padding-block: 2.25rem 1.75rem;
 }
 
+.gem {
+  position: absolute;
+  top: 4.5rem;
+  right: max(1.5rem, calc(50vw - 38rem));
+  width: min(25rem, 30vw);
+  transform: rotate(14deg);
+}
+
+.gem polygon { stroke: var(--bg); stroke-width: 2; stroke-linejoin: round; animation: facet 0.5s ease-out backwards; }
+.gem polygon:nth-child(2) { animation-delay: 0.06s; }
+.gem polygon:nth-child(3) { animation-delay: 0.12s; }
+.gem polygon:nth-child(4) { animation-delay: 0.18s; }
+.gem polygon:nth-child(5) { animation-delay: 0.24s; }
+.gem polygon:nth-child(6) { animation-delay: 0.3s; }
+.gem polygon:nth-child(7) { animation-delay: 0.36s; }
+.gem polygon:nth-child(8) { animation-delay: 0.42s; }
+
+@keyframes facet { from { opacity: 0; } }
+
 h1 {
   /* Sized so the name ends where the B2B label ends */
   margin-left: -0.049em;
@@ -100,6 +119,7 @@ h1 span { display: block; }
 .facts strong { padding: 0.25rem 0.7rem; background: var(--text); color: var(--bg); font-weight: 700; }
 
 .about { display: flex; align-items: flex-start; gap: 1.5rem; max-width: 45rem; margin-top: 1.75rem; }
+.photo { flex: none; width: 7.5rem; height: auto; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
 
@@ -213,6 +233,8 @@ h2 { font-size: clamp(2.25rem, 4.2vw, 3.25rem); font-weight: 800; line-height: 1
 }
 
 @media (max-width: 60rem) {
+  .hero .wrap { padding-top: 11rem; }
+  .gem { top: 1.25rem; right: 1.75rem; width: 10rem; }
   .split { grid-template-columns: 1fr; gap: 2.5rem; padding-block: 4.5rem; }
   .split h2 { position: static; }
   .education { padding-top: 0; gap: 1.25rem; }
@@ -226,8 +248,10 @@ h2 { font-size: clamp(2.25rem, 4.2vw, 3.25rem); font-weight: 800; line-height: 1
   .wrap, .nav ul { padding-inline: 1.25rem; }
   .nav ul { justify-content: space-between; gap: 0.5rem; }
   .nav a { font-size: 0.875rem; }
-  .hero .wrap { min-height: 0; padding-block: 2.25rem 2.5rem; }
+  .hero .wrap { min-height: 0; padding-block: 11rem 2.5rem; }
   h1 { font-size: 12.8vw; }
+  .gem { top: 1.25rem; right: 0.75rem; width: 8.5rem; }
+  .photo { position: absolute; top: 2rem; left: 1.25rem; width: 7rem; }
   .facts { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
   .facts strong { display: inline-block; margin-top: 0.25rem; }
   .about { margin-top: 1.25rem; }
@@ -242,4 +266,8 @@ h2 { font-size: clamp(2.25rem, 4.2vw, 3.25rem); font-weight: 800; line-height: 1
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gem polygon { animation: none; }
 }
