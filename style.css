@@ -6,7 +6,8 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
+  --night: #131216;
   --ruby: #b3142f;
 
   --bg: #efedf2;
@@ -16,8 +17,42 @@
   --accent: #b3142f;
   --top: #ffffff;
 
+  /* The button shows the theme it switches to */
+  --sun: none;
+  --moon: block;
+
   --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1b1a1f;
+    --text: #f1eff4;
+    --muted: #aca7b6;
+    --line: #3a3742;
+    --accent: #ff6b86;
+    --top: var(--night);
+    --sun: block;
+    --moon: none;
+  }
+}
+
+/* Chosen with the button */
+@media screen {
+  :root[data-theme="light"] { color-scheme: light; }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #1b1a1f;
+    --text: #f1eff4;
+    --muted: #aca7b6;
+    --line: #3a3742;
+    --accent: #ff6b86;
+    --top: var(--night);
+    --sun: block;
+    --moon: none;
+  }
 }
 
 /* The menu, first screen and footer share one shade, the sections between them another */
@@ -68,6 +103,14 @@ main:focus { outline: none; }
 
 .nav a { display: block; padding: 0.9rem 0; font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
 .nav a:hover { color: var(--accent); }
+
+.theme { display: block; margin: 0 -0.625rem 0 0; padding: 0.625rem; border: 0; background: none; color: inherit; cursor: pointer; }
+.theme[hidden] { display: none; }
+.theme:hover { color: var(--accent); }
+.theme:focus-visible { outline: 3px solid var(--accent); outline-offset: -2px; }
+.theme svg { display: block; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme .sun { display: var(--sun); }
+.theme .moon { display: var(--moon); }
 
 /* Hero */
 
