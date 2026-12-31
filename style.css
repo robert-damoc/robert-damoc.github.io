@@ -314,3 +314,53 @@ h2 { font-size: clamp(2.25rem, 4.2vw, 3.25rem); font-weight: 800; line-height: 1
 @media (prefers-reduced-motion: reduce) {
   .gem polygon { animation: none; }
 }
+
+@media print {
+  @page { margin: 1.5cm; }
+
+  :root, .nav, .hero, .projects, .contact {
+    color-scheme: light;
+    --bg: #ffffff;
+    --text: #000000;
+    --muted: #444444;
+    --line: #bbbbbb;
+    --accent: #b3142f;
+    background: none;
+  }
+
+  body { font-size: 10pt; line-height: 1.4; }
+  .skip, .nav, .gem, .photo, .actions, .figures, .screen-only { display: none; }
+  .wrap { max-width: none; padding-inline: 0; }
+  .hero { overflow: visible; }
+  .hero .wrap { display: block; min-height: 0; padding-block: 0; }
+  h1 { margin-left: 0; font-size: 24pt; }
+  h1 span { display: inline; }
+  .role { margin-top: 0.3rem; font-size: 13pt; }
+  .facts { flex-direction: row; gap: 0 1.5rem; margin-top: 0.4rem; }
+  .facts strong { padding: 0; background: none; color: var(--text); }
+  .about { display: block; max-width: none; margin-top: 0.6rem; }
+  h2 { font-size: 14pt; break-after: avoid; }
+  .split, .projects, .contact { display: block; padding-block: 1.1rem 0; }
+  .jobs, .skills, .education p { margin-top: 0.5rem; font-size: 10pt; }
+  .jobs article { margin: 0; padding: 0 0 0.7rem; border: 0; break-inside: avoid; }
+  .jobs article::before { display: none; }
+  .jobs h3, .project-list h3 { margin: 0; font-size: 11pt; }
+  .jobs ul { max-width: none; margin-top: 0.2rem; padding-left: 1rem; list-style: disc; }
+  .jobs li + li { margin-top: 0.1rem; }
+  .meta { font-size: 8.5pt; }
+  .projects { break-inside: avoid; }
+  .note { margin-top: 0; }
+  .project-list { gap: 1.25rem; grid-template-columns: repeat(3, 1fr); margin-top: 0.5rem; break-inside: avoid; }
+  .project-list article { padding-top: 0.3rem; border-top: 1px solid var(--line); }
+  .project-list h3 + p, .project-list .meta { margin-top: 0.2rem; }
+  .skills > div { padding-block: 0.15rem; border: 0; }
+  .skills dt, .skills dd { display: inline; font-size: 10pt; }
+  .skills dt::after { content: ": "; white-space: pre; }
+  .skills dd { font-weight: 400; }
+  .contact { break-inside: avoid; }
+  .contact .wrap { display: block; padding-block: 0; }
+  .contact h2 { font-size: 14pt; }
+  .contact ul { flex-direction: row; }
+  .contact .legal { display: none; }
+  .contact a[href^="https"]::after { content: ": " attr(href); }
+}
