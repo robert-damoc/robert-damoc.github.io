@@ -107,6 +107,8 @@ main:focus { outline: none; }
 
 .nav a { display: block; padding: 0.9rem 0; font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
 .nav a:hover { color: var(--accent); }
+.nav .home { margin-right: auto; }
+.nav .home img { display: block; width: 1.5rem; height: 1.5rem; }
 
 .theme { display: block; margin: 0 -0.625rem 0 0; padding: 0.625rem; border: 0; background: none; color: inherit; cursor: pointer; }
 .theme[hidden] { display: none; }
@@ -300,6 +302,7 @@ h2 { font-size: clamp(2.25rem, 4.2vw, 3.25rem); font-weight: 800; line-height: 1
   .wrap, .nav ul { padding-inline: 1.25rem; }
   .nav ul { justify-content: space-between; gap: 0.5rem; }
   .nav a { font-size: 0.875rem; }
+  .nav .home { margin-right: 0; }
   .hero .wrap { min-height: 0; padding-block: 11rem 2.5rem; }
   h1 { font-size: 12.8vw; }
   .gem { top: 1.25rem; right: 0.75rem; width: 8.5rem; }
@@ -314,6 +317,11 @@ h2 { font-size: clamp(2.25rem, 4.2vw, 3.25rem); font-weight: 800; line-height: 1
   .jobs article { margin-left: 0.4rem; padding-left: 1.5rem; }
   .skills dd { font-size: 1.1875rem; }
   .contact ul { flex-direction: column; }
+}
+
+@media (max-width: 22rem) {
+  .nav ul { gap: 0.25rem; }
+  .nav a { font-size: 0.8125rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
