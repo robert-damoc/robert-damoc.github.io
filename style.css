@@ -182,7 +182,7 @@ h1 span { display: block; }
 }
 
 .actions a:hover { background: var(--text); color: var(--bg); }
-.actions .primary { border-color: #d32348; background: #d32348; color: #fff; }
+.actions .primary { border-color: var(--ruby); background: var(--ruby); color: #fff; }
 .actions .primary:hover { border-color: var(--text); background: var(--text); color: var(--bg); }
 
 .figures {
