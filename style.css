@@ -251,6 +251,9 @@ h2 { font-size: clamp(2.25rem, 4.2vw, 3.25rem); font-weight: 800; line-height: 1
 .project-list h3 { order: -1; font-size: 1.75rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
 .project-list .meta { order: 1; margin-top: 1rem; }
 .project-list h3 + p { margin-top: 0.6rem; }
+.visit { order: 2; margin-top: 1rem; }
+.visit a { font-weight: 700; }
+.visit small { display: block; color: var(--muted); font-size: 0.9375rem; }
 
 /* Skills */
 
@@ -334,7 +337,7 @@ h2 { font-size: clamp(2.25rem, 4.2vw, 3.25rem); font-weight: 800; line-height: 1
   }
 
   body { font-size: 10pt; line-height: 1.4; }
-  .skip, .nav, .gem, .photo, .actions, .figures, .screen-only { display: none; }
+  .skip, .nav, .gem, .photo, .actions, .figures, .screen-only, .visit small { display: none; }
   .wrap { max-width: none; padding-inline: 0; }
   .hero { overflow: visible; }
   .hero .wrap { display: block; min-height: 0; padding-block: 0; }
@@ -367,5 +370,6 @@ h2 { font-size: clamp(2.25rem, 4.2vw, 3.25rem); font-weight: 800; line-height: 1
   .contact h2 { font-size: 14pt; }
   .contact ul { flex-direction: row; }
   .contact .legal { display: none; }
-  .contact a[href^="https"]::after { content: ": " attr(href); }
+  .visit { margin-top: 0.2rem; font-size: 8.5pt; }
+  .visit a[href^="https"]::after, .contact a[href^="https"]::after { content: ": " attr(href); }
 }
